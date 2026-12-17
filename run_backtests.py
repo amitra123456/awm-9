@@ -32,6 +32,7 @@ from shared.simulator import calendar_year_returns, compute_metrics, simulate_st
 from strategies.awm_9.engine import backtest_awm9
 from strategies.awm_9_red_persistence.engine import backtest_awm9_red_persistence
 from strategies.awc_7.engine import backtest_awc7
+from strategies.awc_7_red_persistence.engine import backtest_awc7_red_persistence
 
 CHARTS_DIR = REPO_ROOT / "charts"
 CHARTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -47,6 +48,8 @@ def run_window(close_df, open_df, rf_daily, start_date: str):
     r_rp_9bps = backtest_awm9_red_persistence(close_df, open_df, start_date=start_date, initial_capital=INITIAL_CAPITAL, rt_cost_bps=9.0)
     r_awc7 = backtest_awc7(close_df, open_df, start_date=start_date, initial_capital=INITIAL_CAPITAL, rt_cost_bps=3.0)
     r_awc7_9bps = backtest_awc7(close_df, open_df, start_date=start_date, initial_capital=INITIAL_CAPITAL, rt_cost_bps=9.0)
+    r_a7rp = backtest_awc7_red_persistence(close_df, open_df, start_date=start_date, initial_capital=INITIAL_CAPITAL, rt_cost_bps=3.0)
+    r_a7rp_9bps = backtest_awc7_red_persistence(close_df, open_df, start_date=start_date, initial_capital=INITIAL_CAPITAL, rt_cost_bps=9.0)
     r_spy = simulate_static_benchmark(close_df, open_df, {"SPY": 1.0}, "100% SPY B&H", start_date, INITIAL_CAPITAL, rebalance_freq=None, rt_cost_bps=3.0)
     r_ms = simulate_static_benchmark(close_df, open_df, {"VOO": 0.40, "VUG": 0.30, "VTV": 0.30}, "Morgan Stanley 30/30/40 (Net 1.11%)", start_date, INITIAL_CAPITAL, rebalance_freq="Q", annual_advisory_fee=0.0111, rt_cost_bps=3.0)
 
@@ -56,6 +59,8 @@ def run_window(close_df, open_df, rf_daily, start_date: str):
         ("AWM-9-Red-Persistence (9bps)", r_rp_9bps),
         ("AWM-9 (3bps)", r_awm9),
         ("AWM-9 (9bps)", r_awm9_9bps),
+        ("AWC-7-Red-Persistence (3bps)", r_a7rp),
+        ("AWC-7-Red-Persistence (9bps)", r_a7rp_9bps),
         ("AWC-7 (3bps)", r_awc7),
         ("AWC-7 (9bps)", r_awc7_9bps),
         ("100% SPY B&H", r_spy),
@@ -64,7 +69,7 @@ def run_window(close_df, open_df, rf_daily, start_date: str):
         m = compute_metrics(r["equity"], spy_ret, rf_daily, r.get("annual_turnover", 0.0))
         m["num_rebalances"] = r.get("num_rebalances", 0)
         summary[key] = m
-    return summary, {"AWM-9-RP": r_rp, "AWM-9": r_awm9, "AWC-7": r_awc7, "SPY": r_spy, "MS": r_ms}
+    return summary, {"AWM-9-RP": r_rp, "AWM-9": r_awm9, "AWC-7-RP": r_a7rp, "AWC-7": r_awc7, "SPY": r_spy, "MS": r_ms}
 
 
 def plot_equity(runs: dict, summary: dict):
@@ -78,11 +83,12 @@ def plot_equity(runs: dict, summary: dict):
         ax.spines["right"].set_visible(False)
 
     styles = [
-        ("AWM-9-RP", "AWM-9-Red-Persistence (3bps)", "#39d353", 2.5, "-"),
-        ("AWM-9", "AWM-9 (3bps)", "#00e5a0", 2.0, "--"),
-        ("AWC-7", "AWC-7 (3bps)", "#f0b90b", 1.8, "-."),
+        ("AWM-9-RP", "AWM-9-Red-Persistence (3bps)", "#39d353", 2.4, "-"),
+        ("AWM-9", "AWM-9 (3bps)", "#00e5a0", 1.8, "--"),
+        ("AWC-7-RP", "AWC-7-Red-Persistence (3bps)", "#ff9f43", 2.2, "-"),
+        ("AWC-7", "AWC-7 (3bps)", "#f0b90b", 1.6, "-."),
         ("SPY", "100% SPY B&H", "#58a6ff", 1.7, ":"),
-        ("MS", "Morgan Stanley (Net 1.11%)", "#f85149", 1.4, ":"),
+        ("MS", "Morgan Stanley (Net 1.11%)", "#f85149", 1.3, ":"),
     ]
     for k, sk, col, lw, ls in styles:
         eq = runs[k]["equity"]
@@ -123,9 +129,9 @@ def plot_yearly(yr_df: pd.DataFrame):
     w = 0.21
     labels = [f"{yr}*" if yr == 2000 else str(yr) for yr in yr_df.index]
 
-    ax1.bar(x - 1.5 * w, yr_df["AWM9_RP_%"].values, width=w, color="#39d353", label="AWM-9-Red-Persistence (3 bps)", zorder=3)
-    ax1.bar(x - 0.5 * w, yr_df["AWM9_%"].values, width=w, color="#00e5a0", alpha=0.8, label="AWM-9 (3 bps)", zorder=3)
-    ax1.bar(x + 0.5 * w, yr_df["AWC7_%"].values, width=w, color="#f0b90b", label="AWC-7 (3 bps)", zorder=3)
+    ax1.bar(x - 1.5 * w, yr_df["AWM9_RP_%"].values, width=w, color="#39d353", label="AWM-9-RP (3 bps)", zorder=3)
+    ax1.bar(x - 0.5 * w, yr_df["AWC7_RP_%"].values, width=w, color="#ff9f43", label="AWC-7-RP (3 bps)", zorder=3)
+    ax1.bar(x + 0.5 * w, yr_df["AWC7_%"].values, width=w, color="#f0b90b", alpha=0.8, label="AWC-7 (3 bps)", zorder=3)
     ax1.bar(x + 1.5 * w, yr_df["SPY_%"].values, width=w, color="#58a6ff", alpha=0.85, label="100% SPY B&H", zorder=3)
     ax1.set_ylabel("Calendar Year Return (%)", fontsize=11, fontweight="bold")
     ax1.yaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
@@ -134,9 +140,9 @@ def plot_yearly(yr_df: pd.DataFrame):
     ax1.legend(loc="upper left", fontsize=9.2, frameon=True, facecolor="#161b22", edgecolor="#30363d")
 
     w2 = 0.27
-    ax2.bar(x - w2, yr_df["AWM9_RP_vs_SPY_%"].values, width=w2, color="#39d353", label="AWM-9-Red-Persistence vs SPY", zorder=3)
-    ax2.bar(x, yr_df["AWM9_vs_SPY_%"].values, width=w2, color="#00e5a0", alpha=0.8, label="AWM-9 vs SPY", zorder=3)
-    ax2.bar(x + w2, yr_df["AWC7_vs_SPY_%"].values, width=w2, color="#f0b90b", alpha=0.85, label="AWC-7 vs SPY", zorder=3)
+    ax2.bar(x - w2, yr_df["AWM9_RP_vs_SPY_%"].values, width=w2, color="#39d353", label="AWM-9-RP vs SPY", zorder=3)
+    ax2.bar(x, yr_df["AWC7_RP_vs_SPY_%"].values, width=w2, color="#ff9f43", label="AWC-7-RP vs SPY", zorder=3)
+    ax2.bar(x + w2, yr_df["AWC7_vs_SPY_%"].values, width=w2, color="#f0b90b", alpha=0.8, label="AWC-7 vs SPY", zorder=3)
     ax2.set_ylabel("Active Spread vs. SPY (%)", fontsize=10.5, fontweight="bold")
     ax2.yaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
     ax2.set_ylim(-14, 38)
@@ -158,6 +164,7 @@ def main():
 
     yr_rp = calendar_year_returns(runs_2000["AWM-9-RP"]["equity"])
     yr_awm9 = calendar_year_returns(runs_2000["AWM-9"]["equity"])
+    yr_a7rp = calendar_year_returns(runs_2000["AWC-7-RP"]["equity"])
     yr_awc7 = calendar_year_returns(runs_2000["AWC-7"]["equity"])
     yr_spy = calendar_year_returns(runs_2000["SPY"]["equity"])
     yr_ms = calendar_year_returns(runs_2000["MS"]["equity"])
@@ -165,11 +172,13 @@ def main():
     yr_df = pd.DataFrame({
         "AWM9_RP_%": yr_rp,
         "AWM9_%": yr_awm9,
+        "AWC7_RP_%": yr_a7rp,
         "AWC7_%": yr_awc7,
         "SPY_%": yr_spy,
         "MS_Net_%": yr_ms,
         "AWM9_RP_vs_SPY_%": (yr_rp - yr_spy).round(2),
         "AWM9_vs_SPY_%": (yr_awm9 - yr_spy).round(2),
+        "AWC7_RP_vs_SPY_%": (yr_a7rp - yr_spy).round(2),
         "AWC7_vs_SPY_%": (yr_awc7 - yr_spy).round(2),
     })
     yr_df.index.name = "Year"

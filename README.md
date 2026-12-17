@@ -1,22 +1,21 @@
 # AWM-9 Family: 20-Year All-Weather IRA Portfolio Strategies
 
-Three strictly **1x unleveraged**, ultra-low-cost (`~0.06%–0.08%` weighted ER) monthly ETF allocation engines designed for long-horizon retirement accounts (`$800,000` reference capital), built with zero leverage, zero options, zero lookahead, and institutional due-diligence verification.
+Four strictly **1x unleveraged**, ultra-low-cost (`~0.06%–0.08%` weighted ER) monthly ETF allocation engines designed for long-horizon retirement accounts (`$800,000` reference capital), built with zero leverage, zero options, zero lookahead, and institutional due-diligence verification.
 
 ---
 
 ## Strategy Family Comparison
 
-| Metric (`$800,000` Start, `3 bps` RT, through `2026-12-17`) | **AWM-9-Red-Persistence** *(Anti-Whipsaw)* | **AWM-9** *(Standard Momentum)* | **AWC-7** *(Lower-Turnover Core)* | **100% `SPY` B&H** | **Morgan Stanley (`Net 1.11%`)** |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **ETF Universe** | 9 ETFs (`VOO`, `QQQM`, `VUG`, `VTV`, `XLV`, `XLP`, `SGOV`, `GLDM`, `TLT`) | 9 ETFs (same) | 7 ETFs (`VOO`, `QQQM`, `VUG`, `VTV`, `SGOV`, `GLDM`, `IEF`) | `SPY` | `40/30/30` (`-1.11%/yr`) |
-| **`RED` Entry Rule** | **2 consecutive** EOM closes in raw `RED` *(Month 1 = `YELLOW`)* | **1** EOM close in raw `RED` | **1** EOM close in raw `RED` | None | None |
-| **`2000–2026` End (`26.75y`)** | **\$15.78M** (`11.86%` CAGR) | \$13.37M (`11.17%`) | \$11.26M (`10.40%`) | \$6.66M (`8.16%`) | \$5.17M (`7.19%`) |
-| **`2000–2026` MaxDD / Sharpe** | **-24.41%** / **0.72** | **-24.41%** / 0.68 | -25.19% / 0.64 | -55.19% / 0.41 | -55.60% / 0.36 |
-| **`2000–2026` CAPM Alpha ($t$)** | **+5.78%** (`t = +3.33`) | +5.27% (`t = +2.98`) | +4.16% (`t = +2.84`) | 0.00% | -0.82% (`t = -2.24`) |
-| **`2006–2026` End (`20.9y`)** | **\$10.18M** (`12.85%` CAGR) | \$8.63M (`11.96%`) | \$7.57M (`11.26%`) | \$6.65M (`10.57%`) | \$5.46M (`9.55%`) |
-| **`2006–2026` MaxDD / Sharpe** | **-23.16%** / **0.79** | **-23.16%** / 0.74 | -25.19% / 0.69 | -55.19% / 0.53 | -55.60% / 0.48 |
-| **`2006–2026` Annual Turnover** | `226.3%/yr` | `234.0%/yr` | **`162.5%/yr`** | `0.0%` | `2.8%` |
-| **Detailed Strategy Manual** | [`STRATEGY_MANUAL.md`](strategies/awm_9_red_persistence/STRATEGY_MANUAL.md) | [`STRATEGY_MANUAL.md`](strategies/awm_9/STRATEGY_MANUAL.md) | [`STRATEGY_MANUAL.md`](strategies/awc_7/STRATEGY_MANUAL.md) | — | — |
+| Metric (`$800,000` Start, `3 bps` RT, through `2026-12-17`) | **`AWM-9-RP`** *(Mom + 2M RED)* | **`AWM-9`** *(Mom)* | **`AWC-7-RP`** *(Core + 2M RED)* | **`AWC-7`** *(Core)* | **`100% SPY`** | **MS (`Net 1.11%`)** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **ETFs** | 9 (`TLT`, `XLV/XLP`) | 9 | 7 (`IEF`, `40% VOO`) | 7 | `SPY` | `40/30/30` |
+| **`RED` Entry** | **2-Mo** persist | 1-Mo | **2-Mo** persist | 1-Mo | None | None |
+| **`2000–2026` End (`26.75y`)** | **\$15.79M** (`11.86%`) | \$13.38M (`11.17%`) | \$12.79M (`10.93%`) | \$11.27M (`10.40%`) | \$6.67M (`8.17%`) | \$5.18M (`7.20%`) |
+| **`2000–2026` MaxDD / Shp** | **-24.41%** / **0.72** | **-24.41%** / 0.68 | -25.65% / 0.67 | -25.19% / 0.64 | -55.19% / 0.41 | -55.60% / 0.36 |
+| **`2006–2026` End (`20.9y`)** | **\$10.19M** (`12.85%`) | \$8.64M (`11.97%`) | \$8.60M (`11.95%`) | \$7.57M (`11.27%`) | \$6.66M (`10.58%`) | \$5.47M (`9.56%`) |
+| **`2006–2026` MaxDD / Shp** | **-23.16%** / **0.79** | **-23.16%** / 0.74 | -25.65% / 0.73 | -25.19% / 0.69 | -55.19% / 0.53 | -55.60% / 0.48 |
+| **`2006–2026` Turnover/yr** | `226.3%` | `234.0%` | **`149.0%`** | `162.5%` | `0.0%` | `2.8%` |
+| **Manual** | [`Manual`](strategies/awm_9_red_persistence/STRATEGY_MANUAL.md) | [`Manual`](strategies/awm_9/STRATEGY_MANUAL.md) | [`Manual`](strategies/awc_7_red_persistence/STRATEGY_MANUAL.md) | [`Manual`](strategies/awc_7/STRATEGY_MANUAL.md) | — | — |
 
 ---
 
@@ -75,6 +74,7 @@ python run_backtests.py
 # 2. Generate live monthly target weights & share counts (run after 16:00 ET on month-end)
 python strategies/awm_9_red_persistence/live_rebalance.py --refresh --capital 800000
 python strategies/awm_9/live_rebalance.py --refresh --capital 800000
+python strategies/awc_7_red_persistence/live_rebalance.py --refresh --capital 800000
 python strategies/awc_7/live_rebalance.py --refresh --capital 800000
 ```
 
