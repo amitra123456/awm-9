@@ -1,0 +1,151 @@
+{
+  "as_of": "2026-12-16",
+  "window_2000_2026": {
+    "AWM-9 (3bps)": {
+      "end_value_usd": 13230999.0,
+      "cagr_pct": 11.12,
+      "ann_vol_pct": 14.25,
+      "max_dd_pct": -24.41,
+      "sharpe": 0.68,
+      "beta": 0.57,
+      "alpha_ann_pct": 5.28,
+      "alpha_t": 2.99,
+      "annual_turnover_pct": 215.1,
+      "num_rebalances": 135
+    },
+    "AWM-9 (9bps)": {
+      "end_value_usd": 12777942.0,
+      "cagr_pct": 10.98,
+      "ann_vol_pct": 14.25,
+      "max_dd_pct": -24.41,
+      "sharpe": 0.67,
+      "beta": 0.57,
+      "alpha_ann_pct": 5.15,
+      "alpha_t": 2.92,
+      "annual_turnover_pct": 215.1,
+      "num_rebalances": 135
+    },
+    "AWC-7 (3bps)": {
+      "end_value_usd": 11140332.0,
+      "cagr_pct": 10.36,
+      "ann_vol_pct": 14.12,
+      "max_dd_pct": -25.19,
+      "sharpe": 0.63,
+      "beta": 0.62,
+      "alpha_ann_pct": 4.18,
+      "alpha_t": 2.85,
+      "annual_turnover_pct": 147.9,
+      "num_rebalances": 125
+    },
+    "AWC-7 (9bps)": {
+      "end_value_usd": 10875659.0,
+      "cagr_pct": 10.26,
+      "ann_vol_pct": 14.12,
+      "max_dd_pct": -25.27,
+      "sharpe": 0.63,
+      "beta": 0.62,
+      "alpha_ann_pct": 4.09,
+      "alpha_t": 2.79,
+      "annual_turnover_pct": 147.9,
+      "num_rebalances": 125
+    },
+    "100% SPY B&H": {
+      "end_value_usd": 6508527.0,
+      "cagr_pct": 8.07,
+      "ann_vol_pct": 19.2,
+      "max_dd_pct": -55.19,
+      "sharpe": 0.4,
+      "beta": 1.0,
+      "alpha_ann_pct": -0.0,
+      "alpha_t": -0.04,
+      "annual_turnover_pct": 0.0,
+      "num_rebalances": 0
+    },
+    "Morgan Stanley (Net 1.11%)": {
+      "end_value_usd": 5059513.0,
+      "cagr_pct": 7.1,
+      "ann_vol_pct": 19.0,
+      "max_dd_pct": -55.6,
+      "sharpe": 0.36,
+      "beta": 0.98,
+      "alpha_ann_pct": -0.81,
+      "alpha_t": -2.23,
+      "annual_turnover_pct": 0.0,
+      "num_rebalances": 0
+    }
+  },
+  "window_2006_2026": {
+    "AWM-9 (3bps)": {
+      "end_value_usd": 8540212.0,
+      "cagr_pct": 11.91,
+      "ann_vol_pct": 14.37,
+      "max_dd_pct": -23.16,
+      "sharpe": 0.74,
+      "beta": 0.6,
+      "alpha_ann_pct": 4.56,
+      "alpha_t": 2.41,
+      "annual_turnover_pct": 234.0,
+      "num_rebalances": 111
+    },
+    "AWM-9 (9bps)": {
+      "end_value_usd": 8290055.0,
+      "cagr_pct": 11.75,
+      "ann_vol_pct": 14.37,
+      "max_dd_pct": -23.18,
+      "sharpe": 0.73,
+      "beta": 0.6,
+      "alpha_ann_pct": 4.42,
+      "alpha_t": 2.34,
+      "annual_turnover_pct": 234.0,
+      "num_rebalances": 111
+    },
+    "AWC-7 (3bps)": {
+      "end_value_usd": 7489739.0,
+      "cagr_pct": 11.21,
+      "ann_vol_pct": 14.42,
+      "max_dd_pct": -25.19,
+      "sharpe": 0.69,
+      "beta": 0.65,
+      "alpha_ann_pct": 3.39,
+      "alpha_t": 2.18,
+      "annual_turnover_pct": 162.5,
+      "num_rebalances": 105
+    },
+    "AWC-7 (9bps)": {
+      "end_value_usd": 7336082.0,
+      "cagr_pct": 11.1,
+      "ann_vol_pct": 14.42,
+      "max_dd_pct": -25.27,
+      "sharpe": 0.68,
+      "beta": 0.65,
+      "alpha_ann_pct": 3.3,
+      "alpha_t": 2.11,
+      "annual_turnover_pct": 162.5,
+      "num_rebalances": 105
+    },
+    "100% SPY B&H": {
+      "end_value_usd": 6493634.0,
+      "cagr_pct": 10.45,
+      "ann_vol_pct": 19.23,
+      "max_dd_pct": -55.19,
+      "sharpe": 0.52,
+      "beta": 1.0,
+      "alpha_ann_pct": -0.0,
+      "alpha_t": -0.16,
+      "annual_turnover_pct": 0.0,
+      "num_rebalances": 0
+    },
+    "Morgan Stanley (Net 1.11%)": {
+      "end_value_usd": 5343847.0,
+      "cagr_pct": 9.43,
+      "ann_vol_pct": 19.09,
+      "max_dd_pct": -55.6,
+      "sharpe": 0.48,
+      "beta": 0.99,
+      "alpha_ann_pct": -0.85,
+      "alpha_t": -2.68,
+      "annual_turnover_pct": 0.0,
+      "num_rebalances": 0
+    }
+  }
+}

@@ -1,0 +1,8 @@
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.parquet
+.DS_Store
+.vscode/
+.pytest_cache/

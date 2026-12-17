@@ -1,0 +1,56 @@
+"""Live Monthly Rebalance Runner for AWC-7 (All-Weather Core 7)."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import numpy as np
+
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+
+from shared.data_loader import AWC7_ASSETS, EXPENSE_RATIOS, load_market_data
+from shared.simulator import compute_indicators
+from strategies.awc_7.engine import awc7_target_weights, backtest_awc7
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate live AWC-7 monthly rebalance table.")
+    parser.add_argument("--capital", type=float, default=800_000.0)
+    parser.add_argument("--refresh", action="store_true")
+    args = parser.parse_args()
+
+    close_df, open_df, _ = load_market_data(force_refresh=args.refresh)
+    sim = backtest_awc7(close_df, open_df, start_date="2006-01-03", initial_capital=args.capital)
+    latest_dt = close_df.index[-1]
+    prev_regime = str(sim["regime"].iloc[-2])
+
+    ind = compute_indicators(close_df)
+    w, regime, diag = awc7_target_weights(latest_dt, close_df, ind, prev_regime)
+
+    print(f"=== AWC-7 LIVE TARGET ALLOCATION (As of {latest_dt.date()}, Capital: ${args.capital:,.0f}) ===")
+    print(f"Regime         : {regime} (Prior: {prev_regime})")
+    print(f"SPY vs SMA200  : ${diag['spy_px']:.2f} vs ${diag['sma200']:.2f} ({(diag['trend_ratio']-1)*100:+.2f}%) | 10M: {diag['spy_mom_10m']*100:+.2f}% | Vol20: {diag['vol20']*100:.2f}%")
+    print(f"Factor Ranking : {' > '.join(diag['ranked_factors'])} | Defensives Passing: {diag['defensive_passing'] or ['SGOV Only']}\n")
+
+    hdr = f"{'Ticker':6s} | {'Target %':>8s} | {'Target $':>11s} | {'Price':>8s} | {'Shares':>7s} | {'Actual $':>11s} | {'ER %':>6s}"
+    print(hdr)
+    print("-" * len(hdr))
+    tot_alloc = 0.0
+    w_er = 0.0
+    for a in AWC7_ASSETS:
+        px = float(close_df.loc[latest_dt, a])
+        tgt = args.capital * w[a]
+        sh = int(np.floor(tgt / px)) if w[a] > 0 else 0
+        act = sh * px
+        tot_alloc += act
+        w_er += w[a] * EXPENSE_RATIOS[a]
+        print(f"{a:6s} | {w[a]*100:>7.2f}% | ${tgt:>10,.2f} | ${px:>7.2f} | {sh:>7d} | ${act:>10,.2f} | {EXPENSE_RATIOS[a]*100:>5.3f}%")
+    print("-" * len(hdr))
+    print(f"Cash Residual: ${args.capital - tot_alloc:,.2f} | Weighted ER: {w_er*100:.3f}% (${args.capital*w_er:,.2f}/yr)")
+
+
+if __name__ == "__main__":
+    main()
