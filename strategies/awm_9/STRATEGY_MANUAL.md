@@ -60,10 +60,20 @@ $$\text{Score}(f) = \frac{0.5 \times \text{Ret}_{126\text{d}}(f) + 0.5 \times \t
   * `RED` (`35%`): `15% VOO` + `10% XLV` + `10% XLP`
 
 ### D. All-Weather Defensive Sleeve Rules (`40%` in `YELLOW`, `65%` in `RED`)
-Check `GLDM` and `TLT` individually. Each qualifies **only if** `Price > SMA200` **AND** `126d Return > SGOV 126d Return`:
-* **Both pass:** Split defensive budget **1/3 `SGOV` / 1/3 `GLDM` / 1/3 `TLT`**
-* **Only 1 passes:** Split defensive budget **50% `SGOV` / 50% qualifying ETF** (holds `TLT` in deflationary crashes like `2008`, `GLDM`/`SGOV` in inflationary rate-hike bears like `2022`)
+The defensive sleeve does **not** forecast inflation, CPI, or Fed policy—it lets actual bond and gold prices determine which safe haven is working. **`SGOV` (0–3M T-Bills) is always the permanent floor (`50%–100%` of the defensive sleeve)**, while **`TLT`** and **`GLDM`** are trend-filtered add-ons evaluated individually at month-end against two yes/no tests:
+1. **`Price > SMA200`** *(is the safe haven in an uptrend?)*
+2. **`126-Day (6M) Return > SGOV 126-Day Return`** *(is it actually beating risk-free T-Bills?)*
+
+* **Both `GLDM` and `TLT` pass:** Split defensive budget **1/3 `SGOV` / 1/3 `GLDM` / 1/3 `TLT`**
+* **Only 1 passes:** Split defensive budget **50% `SGOV` / 50% qualifying ETF**
 * **Neither passes:** **100% `SGOV`**
+
+#### How This Automatically Adapts Across Bear-Market Types
+| Bear-Market Type | Price Behavior of `TLT` & `GLDM` | Passes Both Tests? | Automatic Defensive Allocation |
+| :--- | :--- | :---: | :--- |
+| **Deflationary Crash (`2008`, `2020`)** | Rates fall / flight to safety $\rightarrow$ `TLT` surges above `SMA200` and beats `SGOV` | **`TLT` = YES** (`GLDM` optional) | **50% `SGOV` / 50% `TLT`** *(or 1/3 each if `GLDM` also passes)* |
+| **Inflation / Rate-Hike Bear (`2022`)** | Rates rise $\rightarrow$ `TLT` drops below `SMA200` (`0%` instantly); `GLDM` holds up or rallies | **`TLT` = NO** · `GLDM` = YES/NO | **50% `SGOV` / 50% `GLDM`** *(or **100% `SGOV`** if gold also lags)* |
+| **Liquidity Squeeze / High-Rate Chop** | Both `TLT` and `GLDM` are below `SMA200` or lagging T-Bills | **Both = NO** | **100% `SGOV`** *(earns short-term T-Bill yield with zero duration risk)* |
 
 ### E. Rebalance Deadband & Trade Execution
 * **Deadband (`±5%`):** If the regime did **not** change and `max(|TargetWeight - CurrentWeight|) < 5.0%`, **skip trading completely** (`~5–6` trades/year average).

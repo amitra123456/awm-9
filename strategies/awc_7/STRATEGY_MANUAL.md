@@ -55,10 +55,20 @@ $$\text{Score}(f) = \frac{0.5 \times \text{Ret}_{126\text{d}}(f) + 0.5 \times \t
 * `RED` (`35%`): `20% VOO` + `15% VTV`
 
 ### D. All-Weather Defensive Sleeve Rules (`40%` in `YELLOW`, `65%` in `RED`)
-Check `GLDM` and `IEF` individually. Each qualifies **only if** `Price > SMA200` **AND** `126d Return > SGOV 126d Return`:
-* **Both pass:** **1/3 `SGOV` / 1/3 `GLDM` / 1/3 `IEF`**
-* **Only 1 passes:** **50% `SGOV` / 50% qualifying ETF**
+The defensive sleeve does **not** forecast inflation, CPI, or Fed policy—it lets actual bond and gold prices determine which safe haven is working. **`SGOV` (0–3M T-Bills) is always the permanent floor (`50%–100%` of the defensive sleeve)**, while **`IEF`** and **`GLDM`** are trend-filtered add-ons evaluated individually at month-end against two yes/no tests:
+1. **`Price > SMA200`** *(is the safe haven in an uptrend?)*
+2. **`126-Day (6M) Return > SGOV 126-Day Return`** *(is it actually beating risk-free T-Bills?)*
+
+* **Both `GLDM` and `IEF` pass:** Split defensive budget **1/3 `SGOV` / 1/3 `GLDM` / 1/3 `IEF`**
+* **Only 1 passes:** Split defensive budget **50% `SGOV` / 50% qualifying ETF**
 * **Neither passes:** **100% `SGOV`**
+
+#### How This Automatically Adapts Across Bear-Market Types
+| Bear-Market Type | Price Behavior of `IEF` & `GLDM` | Passes Both Tests? | Automatic Defensive Allocation |
+| :--- | :--- | :---: | :--- |
+| **Deflationary Crash (`2008`, `2020`)** | Rates fall / flight to safety $\rightarrow$ `IEF` rises above `SMA200` and beats `SGOV` | **`IEF` = YES** (`GLDM` optional) | **50% `SGOV` / 50% `IEF`** *(or 1/3 each if `GLDM` also passes)* |
+| **Inflation / Rate-Hike Bear (`2022`)** | Rates rise $\rightarrow$ `IEF` drops below `SMA200` (`0%` instantly); `GLDM` holds up or rallies | **`IEF` = NO** · `GLDM` = YES/NO | **50% `SGOV` / 50% `GLDM`** *(or **100% `SGOV`** if gold also lags)* |
+| **Liquidity Squeeze / High-Rate Chop** | Both `IEF` and `GLDM` are below `SMA200` or lagging T-Bills | **Both = NO** | **100% `SGOV`** *(earns short-term T-Bill yield with zero duration risk)* |
 
 ### E. Rebalance Deadband & Execution
 * **Deadband (`±5%`):** Skip trading if the regime did not change and no ETF drifted `>= 5.0%` from target (`~5` trades/year average).
